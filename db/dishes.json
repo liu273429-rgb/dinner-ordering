@@ -1,0 +1,132 @@
+[
+  {
+    "id": 1,
+    "name": "可乐鸡翅",
+    "category": "荤菜",
+    "image": "",
+    "description": "甜甜的鸡翅，小朋友最爱",
+    "isAvailable": true,
+    "isRecommended": false,
+    "createdAt": "2026-07-07T00:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "name": "番茄炒蛋",
+    "category": "素菜",
+    "image": "",
+    "description": "经典家常菜，酸甜可口",
+    "isAvailable": true,
+    "isRecommended": false,
+    "createdAt": "2026-07-07T00:00:00.000Z"
+  },
+  {
+    "id": 3,
+    "name": "蒜蓉生菜",
+    "category": "素菜",
+    "image": "",
+    "description": "清脆爽口，解腻必备",
+    "isAvailable": true,
+    "isRecommended": false,
+    "createdAt": "2026-07-07T00:00:00.000Z"
+  },
+  {
+    "id": 4,
+    "name": "红烧排骨",
+    "category": "荤菜",
+    "image": "",
+    "description": "酱香浓郁，肉质软烂",
+    "isAvailable": true,
+    "isRecommended": true,
+    "createdAt": "2026-07-07T00:00:00.000Z"
+  },
+  {
+    "id": 5,
+    "name": "酸辣土豆丝",
+    "category": "素菜",
+    "image": "",
+    "description": "酸酸辣辣超下饭",
+    "isAvailable": true,
+    "isRecommended": false,
+    "createdAt": "2026-07-07T00:00:00.000Z"
+  },
+  {
+    "id": 6,
+    "name": "玉米排骨汤",
+    "category": "汤",
+    "image": "",
+    "description": "清甜暖胃，慢慢炖出来的好味道",
+    "isAvailable": true,
+    "isRecommended": false,
+    "createdAt": "2026-07-07T00:00:00.000Z"
+  },
+  {
+    "id": 7,
+    "name": "宫保鸡丁",
+    "category": "荤菜",
+    "image": "",
+    "description": "花生+鸡肉，微辣带甜",
+    "isAvailable": true,
+    "isRecommended": false,
+    "createdAt": "2026-07-07T00:00:00.000Z"
+  },
+  {
+    "id": 8,
+    "name": "清炒小白菜",
+    "category": "素菜",
+    "image": "",
+    "description": "清淡健康，保留蔬菜原味",
+    "isAvailable": true,
+    "isRecommended": false,
+    "createdAt": "2026-07-07T00:00:00.000Z"
+  },
+  {
+    "id": 9,
+    "name": "西红柿蛋汤",
+    "category": "汤",
+    "image": "",
+    "description": "简单快手，酸甜开胃",
+    "isAvailable": true,
+    "isRecommended": false,
+    "createdAt": "2026-07-07T00:00:00.000Z"
+  },
+  {
+    "id": 10,
+    "name": "回锅肉",
+    "category": "荤菜",
+    "image": "",
+    "description": "五花肉炒到焦香，配蒜苗绝了",
+    "isAvailable": true,
+    "isRecommended": true,
+    "createdAt": "2026-07-07T00:00:00.000Z"
+  },
+  {
+    "id": 11,
+    "name": "白米饭",
+    "category": "主食",
+    "image": "",
+    "description": "香喷喷的热米饭",
+    "isAvailable": true,
+    "isRecommended": false,
+    "createdAt": "2026-07-07T00:00:00.000Z"
+  },
+  {
+    "id": 12,
+    "name": "紫菜蛋花汤",
+    "category": "汤",
+    "image": "",
+    "description": "清淡鲜美，饭前喝一碗",
+    "isAvailable": true,
+    "isRecommended": false,
+    "createdAt": "2026-07-07T00:00:00.000Z"
+  },
+  {
+    "id": 13,
+    "name": "青椒炒肉",
+    "category": "荤菜",
+    "image": "",
+    "description": "",
+    "isAvailable": true,
+    "isRecommended": true,
+    "createdAt": "2026-07-07T02:24:38.696Z"
+  }
+]

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>订单管理</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="admin-page">
+    <header class="admin-header">
+      <h1>📦 订单管理</h1>
+      <nav class="admin-nav">
+        <a href="/admin?token=<%= token %>">📋 菜品</a>
+        <a href="/admin/orders?token=<%= token %>">📦 订单</a>
+        <a href="/?token=<%= token %>">🏠 前台</a>
+      </nav>
+    </header>
+
+    <% if (orders.length === 0) { %>
+      <p style="text-align:center;color:#999;margin-top:40px;">暂无订单</p>
+    <% } else { %>
+      <div class="admin-orders">
+        <% orders.forEach(order => { %>
+          <div class="admin-order-card">
+            <div class="order-header">
+              <strong>#<%= order.id %></strong>
+              <span><%= new Date(order.createdAt).toLocaleString('zh-CN') %></span>
+            </div>
+            <div class="order-items">
+              <% order.items.forEach(item => { %>
+                <div><%= item.name %> × <%= item.qty %></div>
+              <% }) %>
+            </div>
+            <% if (order.note) { %>
+              <div class="order-note">📝 <%= order.note %></div>
+            <% } %>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>

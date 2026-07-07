@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>菜品管理</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="admin-page">
+    <header class="admin-header">
+      <h1>⚙️ 菜品管理</h1>
+      <nav class="admin-nav">
+        <a href="/admin?token=<%= token %>">📋 菜品</a>
+        <a href="/admin/suggestions?token=<%= token %>">💡 建议<% if (suggestions && suggestions.length > 0) { %><span class="badge-sm"><%= suggestions.length %></span><% } %></a>
+        <a href="/admin/orders?token=<%= token %>">📦 订单</a>
+        <a href="/?token=<%= token %>">🏠 前台</a>
+      </nav>
+    </header>
+
+    <a href="/admin/dish/new?token=<%= token %>" class="btn-add">＋ 新增菜品</a>
+
+    <table class="dish-table">
+      <thead>
+        <tr>
+          <th>名称</th>
+          <th>分类</th>
+          <th>状态</th>
+          <th>推荐</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% dishes.forEach(dish => { %>
+          <tr>
+            <td><%= dish.name %></td>
+            <td><%= dish.category %></td>
+            <td><%= dish.isAvailable ? '✅ 上架' : '⛔ 下架' %></td>
+            <td><%= dish.isRecommended ? '🔥 推荐' : '-' %></td>
+            <td class="actions">
+              <a href="/admin/dish/<%= dish.id %>/edit?token=<%= token %>" class="btn-sm">编辑</a>
+              <form method="POST" action="/admin/dish/<%= dish.id %>/toggle?token=<%= token %>" style="display:inline">
+                <button class="btn-sm btn-toggle"><%= dish.isAvailable ? '下架' : '上架' %></button>
+              </form>
+              <form method="POST" action="/admin/dish/<%= dish.id %>/delete?token=<%= token %>" style="display:inline" onsubmit="return confirm('确定删除「<%= dish.name %>」？')">
+                <button class="btn-sm btn-danger">删除</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

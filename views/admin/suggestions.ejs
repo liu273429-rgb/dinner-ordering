@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>菜品建议</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="admin-page">
+    <header class="admin-header">
+      <h1>💡 女朋友想吃的菜</h1>
+      <nav class="admin-nav">
+        <a href="/admin?token=<%= token %>">📋 菜品</a>
+        <a href="/admin/suggestions?token=<%= token %>">💡 建议</a>
+        <a href="/admin/orders?token=<%= token %>">📦 订单</a>
+      </nav>
+    </header>
+
+    <% if (suggestions.length === 0) { %>
+      <p style="text-align:center;color:#999;margin-top:40px;">暂无建议记录</p>
+    <% } else { %>
+      <div class="admin-orders">
+        <% suggestions.forEach(s => { %>
+          <div class="admin-order-card">
+            <div class="order-header">
+              <strong>💡 <%= s.name %></strong>
+              <span><%= new Date(s.createdAt).toLocaleString('zh-CN') %></span>
+            </div>
+            <% if (s.description) { %>
+              <div style="color:#b89580;font-size:13px;margin-bottom:8px;"><%= s.description %></div>
+            <% } %>
+            <div style="display:flex;gap:8px;margin-top:4px;">
+              <% if (s.status === 'pending') { %>
+                <a href="/admin/suggestions/<%= s.id %>/accept?token=<%= token %>" class="btn-sm" style="background:#d4785c;color:#fff;">✅ 采纳并加菜</a>
+                <form method="POST" action="/admin/suggestions/<%= s.id %>/dismiss?token=<%= token %>" style="display:inline">
+                  <button class="btn-sm btn-danger">忽略</button>
+                </form>
+              <% } else if (s.status === 'added') { %>
+                <span style="font-size:12px;color:#4caf50;">✅ 已添加</span>
+              <% } else { %>
+                <span style="font-size:12px;color:#ccc;">已忽略</span>
+              <% } %>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= dish ? '编辑菜品' : '新增菜品' %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="admin-page">
+    <header class="admin-header">
+      <h1><%= dish ? '✏️ 编辑菜品' : '➕ 新增菜品' %></h1>
+      <a href="/admin?token=<%= token %>">← 返回列表</a>
+    </header>
+
+    <form method="POST" action="<%= dish ? '/admin/dish/' + dish.id : '/admin/dish' %>?token=<%= token %>" class="dish-form" enctype="multipart/form-data">
+      <label>
+        菜名
+        <input type="text" name="name" value="<%= dish ? dish.name : (typeof prefillName !== 'undefined' ? prefillName : '') %>" required>
+      </label>
+      <label>
+        分类
+        <select name="category" required>
+          <% ['荤菜', '素菜', '汤', '主食'].forEach(cat => { %>
+            <option value="<%= cat %>" <%= dish && dish.category === cat ? 'selected' : '' %>><%= cat %></option>
+          <% }) %>
+        </select>
+      </label>
+      <label class="upload-label">
+        菜品图片
+        <div class="upload-area">
+          <input type="file" name="image" accept="image/jpeg,image/png,image/gif,image/webp" id="imageInput">
+          <div class="upload-placeholder" id="uploadPlaceholder">
+            <% if (dish && dish.image) { %>
+              <img src="<%= dish.image %>" class="upload-preview">
+              <p>点击更换图片</p>
+            <% } else { %>
+              <span class="upload-icon">📷</span>
+              <p>点击上传图片（可选，2MB以内）</p>
+            <% } %>
+          </div>
+        </div>
+        <% if (dish && dish.image) { %>
+          <input type="hidden" name="image" value="<%= dish.image %>">
+        <% } %>
+      </label>
+      <label>
+        描述
+        <textarea name="description" rows="2"><%= dish ? dish.description : (typeof prefillDesc !== 'undefined' ? prefillDesc : '') %></textarea>
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" name="isRecommended" <%= dish && dish.isRecommended ? 'checked' : '' %>>
+        🔥 标记为推荐
+      </label>
+      <button type="submit" class="btn-save">保存</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('imageInput')?.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const ph = document.getElementById('uploadPlaceholder');
+        ph.innerHTML = `<img src="${ev.target.result}" class="upload-preview"><p>点击更换图片</p>`;
+      };
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+</html>

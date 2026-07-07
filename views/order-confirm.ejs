@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+
+<div class="confirm-page">
+  <div class="confirm-card">
+    <div class="confirm-icon">✅</div>
+    <h1>下单成功！</h1>
+    <p class="confirm-id">订单号：<%= order.id %></p>
+    <div class="order-summary">
+      <% order.items.forEach(item => { %>
+        <div class="summary-row">
+          <span><%= item.name %></span>
+          <span>× <%= item.qty %></span>
+        </div>
+      <% }) %>
+      <% if (order.note) { %>
+        <div class="summary-note">📝 <%= order.note %></div>
+      <% } %>
+    </div>
+    <p class="confirm-time">下单时间：<%= new Date(order.createdAt).toLocaleString('zh-CN') %></p>
+    <a href="/" class="btn-back">← 再去点几道</a>
+    <a href="/history" class="btn-history">📋 查看历史订单</a>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

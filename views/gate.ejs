@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>🍳 今天吃什么？</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .gate-page {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #fdf6f0;
+      padding: 20px;
+    }
+    .gate-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 40px 28px;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+    }
+    .gate-icon { font-size: 56px; margin-bottom: 12px; }
+    .gate-card h1 { font-size: 22px; color: #d4785c; margin-bottom: 4px; }
+    .gate-card p { font-size: 14px; color: #b89580; margin-bottom: 24px; }
+    .gate-card input {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #f0e0d0;
+      border-radius: 14px;
+      font-size: 18px;
+      text-align: center;
+      outline-color: #d4785c;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+    .gate-card input:focus { border-color: #d4785c; }
+    .gate-card button {
+      width: 100%;
+      margin-top: 14px;
+      padding: 14px;
+      background: #d4785c;
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .gate-card button:active { background: #c06850; }
+    .gate-error {
+      color: #e06050;
+      font-size: 14px;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="gate-page">
+    <div class="gate-card">
+      <div class="gate-icon">🔑</div>
+      <h1>今天吃什么？</h1>
+      <p>输个密码就能点菜啦</p>
+      <form method="POST" action="/login">
+        <input type="password" name="password" placeholder="输入密码" autofocus>
+        <button type="submit">进入 🍳</button>
+      </form>
+      <% if (error) { %>
+        <div class="gate-error"><%= error %></div>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>

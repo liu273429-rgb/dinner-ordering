@@ -1,0 +1,40 @@
+<%- include('partials/header') %>
+
+<div class="history-page">
+  <header class="header">
+    <h1>📋 历史订单</h1>
+    <a href="/" class="back-link">← 返回点菜</a>
+  </header>
+
+  <% if (orders.length === 0) { %>
+    <div class="empty-state">
+      <p>还没有订单记录</p>
+      <a href="/" class="btn-back">去点菜吧 🍳</a>
+    </div>
+  <% } else { %>
+    <div class="order-list">
+      <% orders.forEach(order => { %>
+        <div class="order-card">
+          <div class="order-header">
+            <span class="order-id">#<%= order.id %></span>
+            <span class="order-time"><%= new Date(order.createdAt).toLocaleString('zh-CN') %></span>
+          </div>
+          <div class="order-items">
+            <% order.items.forEach(item => { %>
+              <div class="item-row">
+                <span><%= item.name %></span>
+                <span>× <%= item.qty %></span>
+              </div>
+            <% }) %>
+          </div>
+          <% if (order.note) { %>
+            <div class="order-note">📝 <%= order.note %></div>
+          <% } %>
+          <button class="reorder-btn" data-items='<%- JSON.stringify(order.items) %>'>🔄 再来一单</button>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>
