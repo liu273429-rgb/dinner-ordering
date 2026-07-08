@@ -18,7 +18,7 @@ app.set('views', path.join(__dirname, 'views'));
 
 // 点菜页密码验证（仅保护前台页面路由）
 const { requireOrderAuth } = require('./utils/auth');
-const ORDER_PASSWORD = process.env.ORDER_PASSWORD || '5201314';
+const ORDER_PASSWORD = process.env.ORDER_PASSWORD || '0824';
 
 // 路由
 const loginRouter = require('./routes/login');

@@ -3,49 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>菜品建议</title>
+  <title>她想吃的</title>
   <link rel="stylesheet" href="/style.css">
 </head>
-<body>
-  <div class="admin-page">
-    <header class="admin-header">
-      <h1>💡 女朋友想吃的菜</h1>
-      <nav class="admin-nav">
-        <a href="/admin?token=<%= token %>">📋 菜品</a>
-        <a href="/admin/suggestions?token=<%= token %>">💡 建议</a>
-        <a href="/admin/orders?token=<%= token %>">📦 订单</a>
+<body class="admin-body">
+  <main class="admin-page admin-shell">
+    <header class="admin-form-hero">
+      <div>
+        <span class="admin-kicker">WISH LIST</span>
+        <h1>她想吃的</h1>
+        <p>前台提交的想吃菜名，会先放在这里等你处理。</p>
+      </div>
+      <nav class="admin-nav compact">
+        <a href="/admin?token=<%= token %>">菜单</a>
+        <a class="active" href="/admin/suggestions?token=<%= token %>">建议</a>
+        <a href="/admin/orders?token=<%= token %>">订单</a>
       </nav>
     </header>
 
     <% if (suggestions.length === 0) { %>
-      <p style="text-align:center;color:#999;margin-top:40px;">暂无建议记录</p>
+      <section class="admin-empty">
+        <strong>暂无建议记录</strong>
+        <span>她想吃的新菜会出现在这里。</span>
+      </section>
     <% } else { %>
       <div class="admin-orders">
         <% suggestions.forEach(s => { %>
-          <div class="admin-order-card">
+          <article class="admin-order-card kitchen-card suggestion-card">
             <div class="order-header">
-              <strong>💡 <%= s.name %></strong>
+              <strong><%= s.name %></strong>
               <span><%= new Date(s.createdAt).toLocaleString('zh-CN') %></span>
             </div>
             <% if (s.description) { %>
-              <div style="color:#b89580;font-size:13px;margin-bottom:8px;"><%= s.description %></div>
+              <p class="suggestion-desc"><%= s.description %></p>
             <% } %>
-            <div style="display:flex;gap:8px;margin-top:4px;">
+            <div class="suggestion-actions">
               <% if (s.status === 'pending') { %>
-                <a href="/admin/suggestions/<%= s.id %>/accept?token=<%= token %>" class="btn-sm" style="background:#d4785c;color:#fff;">✅ 采纳并加菜</a>
+                <a href="/admin/suggestions/<%= s.id %>/accept?token=<%= token %>" class="btn-sm admin-accept">采纳并加菜</a>
                 <form method="POST" action="/admin/suggestions/<%= s.id %>/dismiss?token=<%= token %>" style="display:inline">
                   <button class="btn-sm btn-danger">忽略</button>
                 </form>
               <% } else if (s.status === 'added') { %>
-                <span style="font-size:12px;color:#4caf50;">✅ 已添加</span>
+                <span class="admin-status is-on">已添加</span>
               <% } else { %>
-                <span style="font-size:12px;color:#ccc;">已忽略</span>
+                <span class="admin-status is-off">已忽略</span>
               <% } %>
             </div>
-          </div>
+          </article>
         <% }) %>
       </div>
     <% } %>
-  </div>
+  </main>
 </body>
 </html>

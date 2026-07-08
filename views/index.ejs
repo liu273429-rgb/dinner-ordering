@@ -1,36 +1,75 @@
 <%- include('partials/header') %>
 
-<!-- 顶部标题 -->
-<header class="header">
-  <h1>🍳 今天吃什么？</h1>
-  <p class="subtitle">选你想吃的，我来做 🧑‍🍳</p>
-  <label class="filter-fav">
-    <input type="checkbox" id="favFilter">
-    <span>❤️ 只看收藏</span>
-  </label>
+<header class="home-hero kitchen-hero">
+  <div class="hero-copy">
+    <span class="eyebrow">晚饭遥控器已上线</span>
+    <h1>今晚想吃什么，点给我看</h1>
+    <p>这里不是外卖软件，是你的专属小厨房。选好菜、写好口味，我来接单。</p>
+  </div>
+
+  <aside class="menu-ticket" aria-label="今晚投喂单">
+    <div class="ticket-pin"></div>
+    <div class="ticket-topline">
+      <span>投喂单</span>
+      <strong>#0824</strong>
+    </div>
+    <div class="ticket-main">今日有效</div>
+    <div class="ticket-lines">
+      <span>暗号：0824</span>
+      <span>状态：等你点菜</span>
+      <span>备注：可以挑食</span>
+    </div>
+  </aside>
 </header>
 
-<!-- 菜品列表 -->
-<div class="menu">
+<section class="quick-panel kitchen-panel">
+  <div>
+    <strong>先选想吃的，再写口味</strong>
+    <span>收藏菜会留在本机，下次更快找到。</span>
+  </div>
+  <label class="filter-fav">
+    <input type="checkbox" id="favFilter">
+    <span>只看收藏</span>
+  </label>
+</section>
+
+<nav class="category-rail" aria-label="菜品分类">
   <% categories.forEach(cat => { %>
-    <section class="category">
-      <h2 class="cat-title">
-        <% if (cat.name === '荤菜') { %>🍖<% } %>
+    <a href="#cat-<%= cat.name %>">
+      <span>
+        <% if (cat.name === '荤菜') { %>🥩<% } %>
         <% if (cat.name === '素菜') { %>🥬<% } %>
         <% if (cat.name === '汤') { %>🥣<% } %>
         <% if (cat.name === '主食') { %>🍚<% } %>
-        <%= cat.name %>
+      </span>
+      <%= cat.name %>
+    </a>
+  <% }) %>
+</nav>
+
+<main class="menu">
+  <% categories.forEach(cat => { %>
+    <section class="category" id="cat-<%= cat.name %>">
+      <h2 class="cat-title">
+        <span class="cat-icon">
+          <% if (cat.name === '荤菜') { %>🥩<% } %>
+          <% if (cat.name === '素菜') { %>🥬<% } %>
+          <% if (cat.name === '汤') { %>🥣<% } %>
+          <% if (cat.name === '主食') { %>🍚<% } %>
+        </span>
+        <span><%= cat.name %></span>
+        <small><%= cat.dishes.length %> 道可选</small>
       </h2>
       <div class="dish-grid">
         <% cat.dishes.forEach(dish => { %>
-          <div class="dish-card" data-id="<%= dish.id %>" data-name="<%= dish.name %>">
-            <button class="fav-btn" data-id="<%= dish.id %>">🤍</button>
+          <article class="dish-card" data-id="<%= dish.id %>" data-name="<%= dish.name %>">
+            <button class="fav-btn" data-id="<%= dish.id %>" aria-label="收藏菜品">♡</button>
             <% if (dish.image) { %>
               <div class="dish-img"><img src="<%= dish.image %>" alt="<%= dish.name %>"></div>
             <% } else { %>
               <div class="dish-img dish-img-placeholder">
                 <span>
-                  <% if (dish.category === '荤菜') { %>🍖<% } %>
+                  <% if (dish.category === '荤菜') { %>🥘<% } %>
                   <% if (dish.category === '素菜') { %>🥬<% } %>
                   <% if (dish.category === '汤') { %>🥣<% } %>
                   <% if (dish.category === '主食') { %>🍚<% } %>
@@ -38,56 +77,62 @@
               </div>
             <% } %>
             <div class="dish-info">
-              <h3 class="dish-name"><%= dish.name %></h3>
+              <div class="dish-title-row">
+                <h3 class="dish-name"><%= dish.name %></h3>
+                <% if (dish.isRecommended) { %>
+                  <span class="badge">今晚推荐</span>
+                <% } %>
+              </div>
               <% if (dish.description) { %>
                 <p class="dish-desc"><%= dish.description %></p>
-              <% } %>
-              <% if (dish.isRecommended) { %>
-                <span class="badge">🔥 推荐</span>
+              <% } else { %>
+                <p class="dish-desc muted">这道我也觉得可以安排。</p>
               <% } %>
             </div>
-            <button class="add-btn" data-id="<%= dish.id %>">+ 加入</button>
-          </div>
+            <button class="add-btn" data-id="<%= dish.id %>">加入</button>
+          </article>
         <% }) %>
       </div>
     </section>
   <% }) %>
-</div>
+</main>
 
-<!-- 想吃什么？ -->
-<div class="suggest-section">
-  <h3>🤔 没有想吃的菜？</h3>
-  <p>告诉我你想吃什么，我来做！</p>
+<section class="suggest-section">
+  <div class="suggest-copy">
+    <h3>菜单里没有想吃的？</h3>
+    <p>写下来，我把它加入下次备菜清单。</p>
+  </div>
   <div class="suggest-form">
-    <input type="text" id="suggestInput" placeholder="输入菜名…" maxlength="30">
-    <button id="suggestBtn">告诉我！</button>
+    <input type="text" id="suggestInput" placeholder="比如：糖醋里脊" maxlength="30">
+    <button id="suggestBtn">告诉我</button>
   </div>
   <p class="suggest-tip" id="suggestTip"></p>
-</div>
+</section>
 
-<!-- 购物车底部浮层 -->
 <div class="cart-bar" id="cartBar">
   <div class="cart-info" id="cartToggle">
-    <span class="cart-icon">🛒</span>
+    <span class="cart-icon">🧺</span>
     <span class="cart-count" id="cartCount">0</span>
-    <span class="cart-text">查看已选</span>
+    <span class="cart-text">今晚已选</span>
   </div>
-  <button class="order-btn" id="orderBtn" disabled>下单</button>
+  <button class="order-btn" id="orderBtn" disabled>去下单</button>
 </div>
 
-<!-- 购物车弹窗 -->
 <div class="cart-overlay" id="cartOverlay">
-  <div class="cart-panel">
+  <section class="cart-panel">
     <div class="cart-header">
-      <h3>🛒 已选菜品</h3>
-      <button id="cartClose" class="close-btn">✕</button>
+      <div>
+        <h3>确认今晚菜单</h3>
+        <p>数量和口味都可以再改，我照着做。</p>
+      </div>
+      <button id="cartClose" class="close-btn" aria-label="关闭">×</button>
     </div>
     <div class="cart-items" id="cartItems"></div>
     <div class="cart-note">
-      <textarea id="orderNote" placeholder="备注口味要求…（选填）" rows="2"></textarea>
+      <textarea id="orderNote" placeholder="备注口味，比如少辣、多放葱、不吃香菜..." rows="3"></textarea>
     </div>
     <button class="order-btn full" id="orderBtn2" disabled>确认下单</button>
-  </div>
+  </section>
 </div>
 
 <%- include('partials/footer') %>

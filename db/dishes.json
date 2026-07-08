@@ -13,10 +13,10 @@
     "id": 2,
     "name": "番茄炒蛋",
     "category": "素菜",
-    "image": "",
+    "image": "/uploads/dish-1783395802649.jpeg",
     "description": "经典家常菜，酸甜可口",
     "isAvailable": true,
-    "isRecommended": false,
+    "isRecommended": true,
     "createdAt": "2026-07-07T00:00:00.000Z"
   },
   {
@@ -96,7 +96,7 @@
     "image": "",
     "description": "五花肉炒到焦香，配蒜苗绝了",
     "isAvailable": true,
-    "isRecommended": true,
+    "isRecommended": false,
     "createdAt": "2026-07-07T00:00:00.000Z"
   },
   {
@@ -128,5 +128,35 @@
     "isAvailable": true,
     "isRecommended": true,
     "createdAt": "2026-07-07T02:24:38.696Z"
+  },
+  {
+    "id": 14,
+    "name": "三鲜汤",
+    "category": "汤",
+    "image": "",
+    "description": "",
+    "isAvailable": true,
+    "isRecommended": true,
+    "createdAt": "2026-07-07T03:43:32.245Z"
+  },
+  {
+    "id": 15,
+    "name": "糖醋里脊",
+    "category": "荤菜",
+    "image": "",
+    "description": "",
+    "isAvailable": true,
+    "isRecommended": true,
+    "createdAt": "2026-07-07T03:43:59.561Z"
+  },
+  {
+    "id": 16,
+    "name": "白灼生菜",
+    "category": "素菜",
+    "image": "",
+    "description": "",
+    "isAvailable": true,
+    "isRecommended": true,
+    "createdAt": "2026-07-07T03:44:07.699Z"
   }
 ]

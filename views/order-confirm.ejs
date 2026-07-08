@@ -1,9 +1,9 @@
 <%- include('partials/header') %>
 
 <div class="confirm-page">
-  <div class="confirm-card">
+  <section class="confirm-card">
     <div class="confirm-icon">✅</div>
-    <h1>下单成功！</h1>
+    <h1>收到，今晚安排</h1>
     <p class="confirm-id">订单号：<%= order.id %></p>
     <div class="order-summary">
       <% order.items.forEach(item => { %>
@@ -13,13 +13,13 @@
         </div>
       <% }) %>
       <% if (order.note) { %>
-        <div class="summary-note">📝 <%= order.note %></div>
+        <div class="summary-note">备注：<%= order.note %></div>
       <% } %>
     </div>
     <p class="confirm-time">下单时间：<%= new Date(order.createdAt).toLocaleString('zh-CN') %></p>
-    <a href="/" class="btn-back">← 再去点几道</a>
-    <a href="/history" class="btn-history">📋 查看历史订单</a>
-  </div>
+    <a href="/" class="btn-back">再加两道</a>
+    <a href="/history" class="btn-history">看看历史订单</a>
+  </section>
 </div>
 
 <%- include('partials/footer') %>

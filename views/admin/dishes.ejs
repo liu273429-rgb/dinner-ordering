@@ -3,53 +3,85 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>菜品管理</title>
+  <title>今日备菜台</title>
   <link rel="stylesheet" href="/style.css">
 </head>
-<body>
-  <div class="admin-page">
-    <header class="admin-header">
-      <h1>⚙️ 菜品管理</h1>
-      <nav class="admin-nav">
-        <a href="/admin?token=<%= token %>">📋 菜品</a>
-        <a href="/admin/suggestions?token=<%= token %>">💡 建议<% if (suggestions && suggestions.length > 0) { %><span class="badge-sm"><%= suggestions.length %></span><% } %></a>
-        <a href="/admin/orders?token=<%= token %>">📦 订单</a>
-        <a href="/?token=<%= token %>">🏠 前台</a>
-      </nav>
+<body class="admin-body">
+  <main class="admin-page admin-shell">
+    <header class="admin-workbench">
+      <div>
+        <span class="admin-kicker">TODAY'S PREP</span>
+        <h1>今日备菜台</h1>
+        <p>维护菜单、处理她想吃的菜，顺手看看有没有新订单。</p>
+      </div>
+      <div class="admin-stats">
+        <div class="admin-stat">
+          <strong><%= dishes.length %></strong>
+          <span>道菜</span>
+        </div>
+        <a class="admin-stat admin-stat-link" href="/admin/suggestions?token=<%= token %>">
+          <strong><%= suggestions ? suggestions.length : 0 %></strong>
+          <span>待处理建议</span>
+        </a>
+        <a class="admin-stat admin-stat-link" href="/admin/orders?token=<%= token %>">
+          <strong>→</strong>
+          <span>看订单</span>
+        </a>
+      </div>
     </header>
 
-    <a href="/admin/dish/new?token=<%= token %>" class="btn-add">＋ 新增菜品</a>
+    <nav class="admin-tabs" aria-label="后台导航">
+      <a class="active" href="/admin?token=<%= token %>">菜单清单</a>
+      <a href="/admin/suggestions?token=<%= token %>">她想吃的<% if (suggestions && suggestions.length > 0) { %><span class="badge-sm"><%= suggestions.length %></span><% } %></a>
+      <a href="/admin/orders?token=<%= token %>">订单</a>
+      <a href="/">前台</a>
+    </nav>
 
-    <table class="dish-table">
-      <thead>
-        <tr>
-          <th>名称</th>
-          <th>分类</th>
-          <th>状态</th>
-          <th>推荐</th>
-          <th>操作</th>
-        </tr>
-      </thead>
-      <tbody>
-        <% dishes.forEach(dish => { %>
+    <section class="admin-section-head">
+      <div>
+        <h2>菜单清单</h2>
+        <p>上架的菜会出现在前台点餐页。</p>
+      </div>
+      <a href="/admin/dish/new?token=<%= token %>" class="btn-add admin-primary">+ 新增菜品</a>
+    </section>
+
+    <div class="admin-table-wrap">
+      <table class="dish-table admin-table">
+        <thead>
           <tr>
-            <td><%= dish.name %></td>
-            <td><%= dish.category %></td>
-            <td><%= dish.isAvailable ? '✅ 上架' : '⛔ 下架' %></td>
-            <td><%= dish.isRecommended ? '🔥 推荐' : '-' %></td>
-            <td class="actions">
-              <a href="/admin/dish/<%= dish.id %>/edit?token=<%= token %>" class="btn-sm">编辑</a>
-              <form method="POST" action="/admin/dish/<%= dish.id %>/toggle?token=<%= token %>" style="display:inline">
-                <button class="btn-sm btn-toggle"><%= dish.isAvailable ? '下架' : '上架' %></button>
-              </form>
-              <form method="POST" action="/admin/dish/<%= dish.id %>/delete?token=<%= token %>" style="display:inline" onsubmit="return confirm('确定删除「<%= dish.name %>」？')">
-                <button class="btn-sm btn-danger">删除</button>
-              </form>
-            </td>
+            <th>名称</th>
+            <th>分类</th>
+            <th>状态</th>
+            <th>推荐</th>
+            <th>操作</th>
           </tr>
-        <% }) %>
-      </tbody>
-    </table>
-  </div>
+        </thead>
+        <tbody>
+          <% dishes.forEach(dish => { %>
+            <tr>
+              <td data-label="名称">
+                <strong class="admin-dish-name"><%= dish.name %></strong>
+                <% if (dish.description) { %>
+                  <span class="admin-dish-desc"><%= dish.description %></span>
+                <% } %>
+              </td>
+              <td data-label="分类"><span class="admin-pill"><%= dish.category %></span></td>
+              <td data-label="状态"><span class="admin-status <%= dish.isAvailable ? 'is-on' : 'is-off' %>"><%= dish.isAvailable ? '上架中' : '已下架' %></span></td>
+              <td data-label="推荐"><%- dish.isRecommended ? '<span class="admin-reco">今晚推荐</span>' : '<span class="admin-muted">-</span>' %></td>
+              <td class="actions" data-label="操作">
+                <a href="/admin/dish/<%= dish.id %>/edit?token=<%= token %>" class="btn-sm">编辑</a>
+                <form method="POST" action="/admin/dish/<%= dish.id %>/toggle?token=<%= token %>" style="display:inline">
+                  <button class="btn-sm btn-toggle"><%= dish.isAvailable ? '下架' : '上架' %></button>
+                </form>
+                <form method="POST" action="/admin/dish/<%= dish.id %>/delete?token=<%= token %>" style="display:inline" onsubmit="return confirm('确定删除「<%= dish.name %>」？')">
+                  <button class="btn-sm btn-danger">删除</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </main>
 </body>
 </html>

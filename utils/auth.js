@@ -1,4 +1,4 @@
-const ORDER_PASSWORD = process.env.ORDER_PASSWORD || '5201314';
+const ORDER_PASSWORD = process.env.ORDER_PASSWORD || '0824';
 
 // 前台页面的密码验证中间件
 function requireOrderAuth(req, res, next) {

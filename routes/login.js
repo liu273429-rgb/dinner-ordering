@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 
-const ORDER_PASSWORD = process.env.ORDER_PASSWORD || '5201314';
+const ORDER_PASSWORD = process.env.ORDER_PASSWORD || '0824';
 
 // 登录页面
 router.get('/login', (req, res) => {
@@ -17,7 +17,7 @@ router.post('/login', (req, res) => {
     res.cookie('order_auth', ORDER_PASSWORD, { maxAge: 7 * 24 * 60 * 60 * 1000 });
     return res.redirect('/');
   }
-  res.render('gate', { error: '密码不对哦，再想想～' });
+  res.render('gate', { error: '暗号不对，再想想？' });
 });
 
 module.exports = router;

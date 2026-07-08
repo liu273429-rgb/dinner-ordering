@@ -3,16 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>管理后台登录</title>
+  <title>厨房入口</title>
   <link rel="stylesheet" href="/style.css">
 </head>
-<body>
-  <div class="login-page">
-    <form method="POST" class="login-form">
-      <h1>🔐 管理后台</h1>
-      <input type="password" name="password" placeholder="请输入密码" required>
-      <button type="submit">登录</button>
+<body class="admin-login-body">
+  <main class="admin-login-page">
+    <form method="POST" class="admin-login-card">
+      <span class="admin-kicker">BACK KITCHEN</span>
+      <div class="admin-login-icon">🍳</div>
+      <h1>厨房入口</h1>
+      <p>输入备菜台暗号，看看今晚的菜单和订单。</p>
+      <input type="password" name="password" placeholder="输入后台暗号" required autofocus>
+      <button type="submit">进入备菜台</button>
     </form>
-  </div>
+  </main>
 </body>
 </html>

@@ -6,14 +6,18 @@
   <title><%= dish ? '编辑菜品' : '新增菜品' %></title>
   <link rel="stylesheet" href="/style.css">
 </head>
-<body>
-  <div class="admin-page">
-    <header class="admin-header">
-      <h1><%= dish ? '✏️ 编辑菜品' : '➕ 新增菜品' %></h1>
-      <a href="/admin?token=<%= token %>">← 返回列表</a>
+<body class="admin-body">
+  <main class="admin-page admin-shell">
+    <header class="admin-form-hero">
+      <div>
+        <span class="admin-kicker">MENU CARD</span>
+        <h1><%= dish ? '编辑菜品' : '新增菜品' %></h1>
+        <p><%= dish ? '调整这道菜在前台菜单里的样子。' : '给她的菜单补一道新菜。' %></p>
+      </div>
+      <a href="/admin?token=<%= token %>" class="admin-back">返回菜单清单</a>
     </header>
 
-    <form method="POST" action="<%= dish ? '/admin/dish/' + dish.id : '/admin/dish' %>?token=<%= token %>" class="dish-form" enctype="multipart/form-data">
+    <form method="POST" action="<%= dish ? '/admin/dish/' + dish.id : '/admin/dish' %>?token=<%= token %>" class="dish-form admin-dish-form" enctype="multipart/form-data">
       <label>
         菜名
         <input type="text" name="name" value="<%= dish ? dish.name : (typeof prefillName !== 'undefined' ? prefillName : '') %>" required>
@@ -27,16 +31,16 @@
         </select>
       </label>
       <label class="upload-label">
-        菜品图片
-        <div class="upload-area">
+        菜品照片
+        <div class="upload-area admin-upload-area">
           <input type="file" name="image" accept="image/jpeg,image/png,image/gif,image/webp" id="imageInput">
           <div class="upload-placeholder" id="uploadPlaceholder">
             <% if (dish && dish.image) { %>
               <img src="<%= dish.image %>" class="upload-preview">
-              <p>点击更换图片</p>
+              <p>点击更换照片</p>
             <% } else { %>
               <span class="upload-icon">📷</span>
-              <p>点击上传图片（可选，2MB以内）</p>
+              <p>点击上传照片，可选，2MB 以内</p>
             <% } %>
           </div>
         </div>
@@ -46,15 +50,15 @@
       </label>
       <label>
         描述
-        <textarea name="description" rows="2"><%= dish ? dish.description : (typeof prefillDesc !== 'undefined' ? prefillDesc : '') %></textarea>
+        <textarea name="description" rows="3" placeholder="比如：酱香浓郁，适合配米饭。"><%= dish ? dish.description : (typeof prefillDesc !== 'undefined' ? prefillDesc : '') %></textarea>
       </label>
-      <label class="checkbox-label">
+      <label class="checkbox-label admin-checkbox">
         <input type="checkbox" name="isRecommended" <%= dish && dish.isRecommended ? 'checked' : '' %>>
-        🔥 标记为推荐
+        标记为今晚推荐
       </label>
-      <button type="submit" class="btn-save">保存</button>
+      <button type="submit" class="btn-save">保存菜品</button>
     </form>
-  </div>
+  </main>
 
   <script>
     document.getElementById('imageInput')?.addEventListener('change', function(e) {
@@ -63,7 +67,7 @@
       const reader = new FileReader();
       reader.onload = function(ev) {
         const ph = document.getElementById('uploadPlaceholder');
-        ph.innerHTML = `<img src="${ev.target.result}" class="upload-preview"><p>点击更换图片</p>`;
+        ph.innerHTML = `<img src="${ev.target.result}" class="upload-preview"><p>点击更换照片</p>`;
       };
       reader.readAsDataURL(file);
     });

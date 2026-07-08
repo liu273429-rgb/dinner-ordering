@@ -5,7 +5,7 @@ const upload = require('../utils/upload');
 
 // 简单密码验证中间件
 const authMiddleware = (req, res, next) => {
-  const password = process.env.ADMIN_PASSWORD || '123456';
+  const password = process.env.ADMIN_PASSWORD || '0601';
   const token = req.query.token || '';
 
   if (token === password) return next();
@@ -27,13 +27,13 @@ router.use(authMiddleware);
 router.get('/', (req, res) => {
   const dishes = getDishes();
   const suggestions = getSuggestions().filter(s => s.status === 'pending');
-  const password = process.env.ADMIN_PASSWORD || '123456';
+  const password = process.env.ADMIN_PASSWORD || '0601';
   res.render('admin/dishes', { dishes, suggestions, token: password });
 });
 
 // 新增菜品表单
 router.get('/dish/new', (req, res) => {
-  const password = process.env.ADMIN_PASSWORD || '123456';
+  const password = process.env.ADMIN_PASSWORD || '0601';
   res.render('admin/dish-form', {
     dish: null,
     token: password,
@@ -56,7 +56,7 @@ router.post('/dish', (req, res) => {
       isAvailable: true,
       isRecommended: isRecommended === 'on' || isRecommended === 'true',
     });
-    const password = process.env.ADMIN_PASSWORD || '123456';
+    const password = process.env.ADMIN_PASSWORD || '0601';
     res.redirect(`/admin?token=${password}`);
   });
 });
@@ -65,7 +65,7 @@ router.post('/dish', (req, res) => {
 router.get('/dish/:id/edit', (req, res) => {
   const dish = getDish(parseInt(req.params.id));
   if (!dish) return res.status(404).send('菜品不存在');
-  const password = process.env.ADMIN_PASSWORD || '123456';
+  const password = process.env.ADMIN_PASSWORD || '0601';
   res.render('admin/dish-form', { dish, token: password });
 });
 
@@ -86,7 +86,7 @@ router.post('/dish/:id', (req, res) => {
       description: description || '',
       isRecommended: isRecommended === 'on' || isRecommended === 'true',
     });
-    const password = process.env.ADMIN_PASSWORD || '123456';
+    const password = process.env.ADMIN_PASSWORD || '0601';
     res.redirect(`/admin?token=${password}`);
   });
 });
@@ -97,21 +97,21 @@ router.post('/dish/:id/toggle', (req, res) => {
   const dish = getDish(id);
   if (!dish) return res.status(404).send('菜品不存在');
   saveDish({ ...dish, isAvailable: !dish.isAvailable });
-  const password = process.env.ADMIN_PASSWORD || '123456';
+  const password = process.env.ADMIN_PASSWORD || '0601';
   res.redirect(`/admin?token=${password}`);
 });
 
 // 删除菜品
 router.post('/dish/:id/delete', (req, res) => {
   deleteDish(parseInt(req.params.id));
-  const password = process.env.ADMIN_PASSWORD || '123456';
+  const password = process.env.ADMIN_PASSWORD || '0601';
   res.redirect(`/admin?token=${password}`);
 });
 
 // ===== 菜品建议管理 =====
 router.get('/suggestions', (req, res) => {
   const suggestions = getSuggestions();
-  const password = process.env.ADMIN_PASSWORD || '123456';
+  const password = process.env.ADMIN_PASSWORD || '0601';
   res.render('admin/suggestions', { suggestions, token: password });
 });
 
@@ -122,21 +122,21 @@ router.get('/suggestions/:id/accept', (req, res) => {
   if (!suggestion) return res.status(404).send('建议不存在');
   updateSuggestion(id, { status: 'added' });
   // 预填到新增菜品表单（通过查询参数）
-  const password = process.env.ADMIN_PASSWORD || '123456';
+  const password = process.env.ADMIN_PASSWORD || '0601';
   res.redirect(`/admin/dish/new?token=${password}&name=${encodeURIComponent(suggestion.name)}&desc=${encodeURIComponent(suggestion.description || '')}`);
 });
 
 // 忽略建议
 router.post('/suggestions/:id/dismiss', (req, res) => {
   updateSuggestion(parseInt(req.params.id), { status: 'dismissed' });
-  const password = process.env.ADMIN_PASSWORD || '123456';
+  const password = process.env.ADMIN_PASSWORD || '0601';
   res.redirect(`/admin/suggestions?token=${password}`);
 });
 
 // 订单管理
 router.get('/orders', (req, res) => {
   const orders = getOrders();
-  const password = process.env.ADMIN_PASSWORD || '123456';
+  const password = process.env.ADMIN_PASSWORD || '0601';
   res.render('admin/orders', { orders, token: password });
 });
 
